@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="flex items-center gap-4 mb-8">
+        <a href="{% url 'listar_libros' %}" class="text-slate-400 hover:text-slate-600">
+            <i data-lucide="arrow-left"></i>
+        </a>
+        <h1 class="text-2xl font-bold text-slate-800">
+            {% if libro %}Actualizar Registro{% else %}Nuevo Registro{% endif %}
+        </h1>
+    </div>
+
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div class="custom-form">
+                {{ form.as_p }}
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-3">
+            <a href="{% url 'listar_libros' %}" class="px-6 py-2.5 rounded-lg text-slate-600 font-medium hover:bg-slate-100 transition">
+                Descartar
+            </a>
+            <button type="submit" class="bg-indigo-600 text-white px-8 py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-sm flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Guardar Libro
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .custom-form p { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .custom-form label { font-size: 0.875rem; font-weight: 600; color: #475569; }
+    .custom-form input { 
+        padding: 0.625rem; 
+        border: 1px solid #e2e8f0; 
+        border-radius: 0.5rem; 
+        outline: none;
+        transition: all 0.2s;
+    }
+    .custom-form input:focus { border-color: #4f46e5; ring: 2px; ring-color: #4f46e5; }
+</style>
+{% endblock %}

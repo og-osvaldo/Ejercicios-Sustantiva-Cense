@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Ingreso al Sistema | SGB{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-white p-10 rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50">
+        
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 -rotate-3">
+                <i data-lucide="log-in" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 tracking-tight">Acceso de Usuario</h2>
+            <p class="text-slate-400 text-sm">Ingresa para gestionar la biblioteca.</p>
+        </div>
+
+        <form method="post" class="space-y-2">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div class="bg-red-50 text-red-600 p-4 rounded-xl text-sm mb-4 border border-red-100 flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                    <span>Usuario o contraseña no válidos.</span>
+                </div>
+            {% endif %}
+
+            <div class="custom-form">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-xl shadow-indigo-100 mt-6 active:scale-[0.98]">
+                Entrar ahora
+            </button>
+        </form>
+        
+        <div class="mt-8 pt-8 border-t border-slate-100 text-center">
+            <p class="text-sm text-slate-500">
+                ¿Eres nuevo aquí? <a href="{% url 'registro' %}" class="text-indigo-600 font-bold hover:underline">Crea una cuenta gratuita</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

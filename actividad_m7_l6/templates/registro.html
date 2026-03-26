@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-white p-10 rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50">
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 rotate-3">
+                <i data-lucide="user-plus" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 tracking-tight">Crear Cuenta</h2>
+            <p class="text-slate-400 text-sm">Regístrate para gestionar el inventario.</p>
+        </div>
+
+        <form method="post" class="space-y-2">
+            {% csrf_token %}
+            <div class="custom-form">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-xl shadow-indigo-100 mt-6 active:scale-[0.98]">
+                Finalizar Registro
+            </button>
+        </form>
+        
+        <div class="mt-8 pt-8 border-t border-slate-100 text-center">
+            <p class="text-sm text-slate-500">
+                ¿Ya eres miembro? <a href="{% url 'login' %}" class="text-indigo-600 font-bold hover:underline">Iniciar sesión</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

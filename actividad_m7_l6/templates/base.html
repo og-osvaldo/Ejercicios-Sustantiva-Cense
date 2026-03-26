@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SGB | Gestión{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilos para formularios */
+        .custom-form p { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.2rem; }
+        .custom-form label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .custom-form input { padding: 0.7rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #f8fafc; }
+        .custom-form input:focus { border-color: #6366f1; outline: none; background: #fff; ring: 2px; ring-color: #e0e7ff; }
+        
+        /* Animación para mensajes */
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-bounce-short { animation: bounce-short 1s ease-in-out 2; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen font-sans">
+
+    <nav class="bg-white border-b border-slate-200 p-4 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="{% url 'listar_libros' %}" class="flex items-center gap-2 text-xl font-bold text-indigo-600">
+                <i data-lucide="library"></i>
+        <span>SGB</span>
+            </a>
+
+            <div class="flex items-center gap-6 text-sm font-medium">
+                {% if user.is_authenticated %}
+                    
+                    {% if user.is_superuser %}
+                    <a href="{% url 'panel_admin' %}" class="flex items-center gap-1.5 text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg hover:bg-indigo-100 transition border border-indigo-100">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Panel Admin
+                    </a>
+                    <div class="h-4 w-px bg-slate-200"></div> {% endif %}
+
+                    <span class="text-slate-400 font-normal">Hola, <b class="text-slate-900">{{ user.username }}</b></span>
+                    
+                    <form action="{% url 'logout' %}" method="post" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-500 hover:text-red-700 flex items-center gap-1 transition">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Salir
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-slate-600 hover:text-indigo-600">Ingresar</a>
+                    <a href="{% url 'registro' %}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition shadow-md shadow-indigo-100">Crear Cuenta</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto w-full px-4 py-8 flex-grow">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-6 p-4 rounded-2xl flex items-center gap-3 border animate-bounce-short
+                    {% if message.tags == 'success' %} bg-emerald-50 border-emerald-100 text-emerald-700 
+                    {% else %} bg-amber-50 border-amber-100 text-amber-700 {% endif %} shadow-sm">
+                    <i data-lucide="{% if message.tags == 'success' %}check-circle{% else %}info{% endif %}" class="w-5 h-5"></i>
+                    <span class="font-semibold">{{ message }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 p-8 text-slate-400 text-[10px] text-center uppercase tracking-widest">
+        &copy; 2026 SGB • Sistema de Gestión de Biblioteca • v1.0
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
